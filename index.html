@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>日常好物屋｜專業童裝・安心網購</title>
-  <meta name="description" content="日常好物屋是專業童裝品牌。客服在 LINE 陪您對尺寸、說明布料，確認後再出貨，讓網購更安心。">
+  <title>好物不藏私｜商品大出清</title>
+  <meta name="description" content="好物不藏私，商品大出清。全館多項商品銅板價，指定商品只要 10 元。生活用品、實用好物數量有限，賣完就沒有。洽詢／下單 ID：chch69511">
   <meta name="theme-color" content="#f4efe6">
-  <meta property="og:title" content="日常好物屋｜專業童裝・安心網購">
-  <meta property="og:description" content="加 LINE，客服陪您把孩子的衣服選對。尺寸、布料與出貨，下單前先說清楚。">
+  <meta property="og:title" content="好物不藏私｜商品大出清">
+  <meta property="og:description" content="全館銅板價，指定商品只要 10 元。生活用品、實用好物便宜出清，看到喜歡的別錯過。洽詢／下單 ID：chch69511">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4efe6'/%3E%3Ccircle cx='16' cy='9' r='1.7' fill='none' stroke='%23c4623a' stroke-width='1.6'/%3E%3Cpath d='M16 10.7v1.2M16 12L8.5 21h15L16 12z' fill='none' stroke='%23c4623a' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:url" content="https://sinjinwyn.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4efe6'/%3E%3Cpath d='M10 13h12l-1.2 11H11.2L10 13z' fill='none' stroke='%23c4623a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M13 13v-1.6a3 3 0 0 1 6 0V13' fill='none' stroke='%23c4623a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -24,6 +25,7 @@
       --sage: #2f6b4c;
       --sage-deep: #1e4a34;
       --line: #067a38;
+      --coin: #a86b12;
       --card: #fffcf8;
       --line-border: rgba(36, 28, 22, 0.12);
       --shadow: 0 24px 50px rgba(70, 42, 24, 0.08);
@@ -42,7 +44,7 @@
       line-height: 1.75;
       background:
         radial-gradient(900px 480px at 100% -8%, rgba(184, 92, 56, 0.16), transparent 60%),
-        radial-gradient(720px 420px at -12% 12%, rgba(47, 107, 76, 0.12), transparent 58%),
+        radial-gradient(720px 420px at -12% 12%, rgba(168, 107, 18, 0.12), transparent 58%),
         var(--bg);
     }
     img, svg { display: block; max-width: 100%; }
@@ -134,6 +136,9 @@
       font-weight: 700;
       border: 1px solid transparent;
       transition: transform 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-line {
@@ -147,7 +152,7 @@
       color: var(--ink);
     }
     .btn-ghost:hover { background: rgba(255, 252, 248, 0.7); }
-    .btn:focus-visible, .nav a:focus-visible, summary:focus-visible {
+    .btn:focus-visible, .nav a:focus-visible, summary:focus-visible, .copy-btn:focus-visible {
       outline: 3px solid rgba(184, 92, 56, 0.45);
       outline-offset: 3px;
     }
@@ -166,7 +171,7 @@
       align-items: center;
       gap: 8px;
       margin: 0 0 18px;
-      color: var(--sage-deep);
+      color: var(--clay-deep);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -176,7 +181,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--sage);
+      background: var(--clay);
     }
     h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.02em; }
     h1 {
@@ -201,6 +206,11 @@
       margin: 14px 0 0;
       color: var(--muted);
       font-size: 14px;
+    }
+    .id-code {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
     }
 
     .consult {
@@ -231,10 +241,28 @@
       font-size: 26px;
       line-height: 1.35;
     }
-    .hanger {
-      width: 72px;
-      height: 72px;
+    .price-badge {
+      width: 84px;
+      height: 84px;
       flex: none;
+      border-radius: 22px;
+      background: #f7f1e8;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--clay-deep);
+    }
+    .price-badge b {
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1;
+    }
+    .price-badge span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
     }
     .check-list {
       list-style: none;
@@ -253,12 +281,14 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(47, 107, 76, 0.12);
-      color: var(--sage-deep);
+      background: rgba(168, 107, 18, 0.12);
+      color: var(--coin);
       display: grid;
       place-items: center;
       flex: none;
       margin-top: 2px;
+      font-size: 13px;
+      font-weight: 700;
     }
     .note {
       position: relative;
@@ -266,9 +296,40 @@
       padding: 14px 16px;
       border-radius: 16px;
       background: #f7f3ec;
-      color: var(--sage-deep);
+      color: var(--clay-deep);
       font-weight: 700;
     }
+    .id-row {
+      position: relative;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: #f7f1e8;
+      border-radius: 999px;
+      padding: 6px 6px 6px 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .copy-btn {
+      border: 0;
+      background: #f7f1e8;
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .copy-btn[data-done="true"] { background: #e7f3ea; color: var(--sage-deep); }
 
     .promise {
       display: grid;
@@ -413,6 +474,7 @@
     .close .section-title { margin-inline: auto; max-width: 16em; }
     .close .section-intro { margin-inline: auto; }
     .close .hero-actions { justify-content: center; }
+    .close .id-row { justify-content: center; }
 
     footer {
       padding: 28px 0 108px;
@@ -468,22 +530,22 @@
       <a class="brand" href="#top">
         <span class="mark" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-            <circle cx="13" cy="6.5" r="1.5" stroke="#c4623a" stroke-width="1.6"/>
-            <path d="M13 8v1.3M13 9.3L6.2 18h13.6L13 9.3z" stroke="#c4623a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M7.5 11h11l-1.1 9.5H8.6L7.5 11z" stroke="#c4623a" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10.2 11V9.2a2.8 2.8 0 0 1 5.6 0V11" stroke="#c4623a" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="brand-name">日常好物屋<small>專業童裝</small></span>
+        <span class="brand-name">好物不藏私<small>商品大出清</small></span>
       </a>
       <nav class="nav" aria-label="頁面章節">
         <span class="nav-links">
-          <a href="#about">品牌</a>
-          <a href="#paths">選購方向</a>
-          <a href="#how">怎麼買</a>
+          <a href="#about">出清內容</a>
+          <a href="#paths">商品方向</a>
+          <a href="#how">怎麼下單</a>
           <a href="#faq">常見問題</a>
         </span>
-        <a class="btn btn-line" href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-line" href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.6 7.4 8.4 8l.6 2.3c.1.4.6.4.8.1l2.5-2.2c4.3-.6 7.7-4 7.7-8.2C22 6.7 17.5 3 12 3z"/></svg>
-          加 LINE 挑衣服
+          洽詢／下單
         </a>
       </nav>
     </div>
@@ -493,31 +555,38 @@
     <div class="wrap hero" id="top">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">專業童裝，專人陪您挑</p>
-          <h1>孩子的衣服，<br>有人陪您一起挑。</h1>
-          <p class="lede">日常好物屋做孩子天天會穿的衣服。尺寸合不合、布料舒不舒服、出貨後找不找得到人，這些爸媽最放心不下的事，都由客服在 LINE 裡先跟您說清楚，再請您決定。</p>
+          <p class="eyebrow">數量有限，賣完就沒有</p>
+          <h1>好物不藏私，<br>商品大出清。</h1>
+          <p class="lede">全館多項商品，通通銅板價。生活用品、實用好物，各式商品便宜出清，看到喜歡的別錯過。不用花大錢，也能買到好東西。</p>
           <div class="hero-actions">
-            <a class="btn btn-line" href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">加 LINE，請客服陪我挑</a>
+            <a class="btn btn-line" href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">用 LINE 洽詢／下單</a>
             <a class="btn btn-ghost" href="#how">先看怎麼買</a>
           </div>
-          <p class="fine">用手機點按鈕就能加入。若在電腦開啟，LINE 會顯示 <span class="nowrap">QR 碼</span>，掃描後即可開始詢問。先聊再決定，沒有關係。</p>
+          <p class="fine">洽詢／下單 ID：<span class="id-code">chch69511</span>。手機點按鈕即可加入；電腦開啟時，LINE 會顯示 QR 碼，掃描後就能詢問現有品項。</p>
         </div>
-        <aside class="consult" aria-label="選購時會先確認的事項">
+        <aside class="consult" aria-label="這次出清的重點">
           <div class="consult-top">
-            <h2>下單前，先跟您說清楚。</h2>
-            <svg class="hanger" viewBox="0 0 72 72" aria-hidden="true">
-              <rect x="8" y="8" width="56" height="56" rx="18" fill="#f7f1e8"/>
-              <circle cx="36" cy="24" r="2.4" fill="none" stroke="#2f6b4c" stroke-width="2"/>
-              <path d="M36 26.6v2.2M36 28.8L24.5 44h23L36 28.8z" stroke="#b85c38" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
+            <h2>指定商品，只要 10 元。</h2>
+            <div class="price-badge" aria-hidden="true">
+              <div>
+                <b>10</b>
+                <span>元</span>
+              </div>
+            </div>
           </div>
           <ul class="check-list">
-            <li><span class="tick" aria-hidden="true">✓</span><span>孩子的身高、體重與平常穿的尺寸</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>這次要穿去哪裡，日常、外出或節慶</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>在意的布料、季節與洗滌方式</span></li>
-            <li><span class="tick" aria-hidden="true">✓</span><span>件數、顏色與預算範圍</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>全館多項商品，通通銅板價</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>指定商品清楚標示，只要 10 元</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>生活用品、實用好物一起出清</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span>數量有限，賣完這一檔就結束</span></li>
           </ul>
-          <p class="note">您同意了，客服才安排出貨。</p>
+          <p class="note">看到喜歡的先問，庫存以當下回覆為準。</p>
+          <div class="id-row">
+            <div class="id-chip">
+              <span>ID chch69511</span>
+              <button class="copy-btn" type="button" data-copy="chch69511">複製</button>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
@@ -525,16 +594,16 @@
     <div class="wrap">
       <div class="promise">
         <article>
-          <strong>有人回答</strong>
-          <p>尺寸、布料、怎麼洗，直接問客服，不必自己對著畫面猜。</p>
+          <strong>銅板價出清</strong>
+          <p>全館多項商品一起降價，日常用得上的東西，用出清價帶回家。</p>
         </article>
         <article>
-          <strong>尺寸有人對</strong>
-          <p>告訴我們身高、體重和平常穿的尺寸，先幫您核對再決定。</p>
+          <strong>指定只要 10 元</strong>
+          <p>標成指定商品的品項就是 10 元。想看有哪些，直接用 ID 詢問。</p>
         </article>
         <article>
-          <strong>買前先講明白</strong>
-          <p>顏色、金額和寄送方式，都在 LINE 裡說清楚再進行。</p>
+          <strong>賣完就沒有</strong>
+          <p>每一樣數量有限。喜歡的趁還在的時候問，賣完不會再補這一檔。</p>
         </article>
       </div>
     </div>
@@ -542,33 +611,33 @@
     <section id="about">
       <div class="wrap about">
         <div>
-          <p class="section-kicker">關於我們</p>
-          <h2 class="section-title">一起挑一件，像家人那樣仔細。</h2>
-          <p class="section-intro">「日常好物屋」取自一家人的親近。名字裡的「衣」，是一件件被好好挑選的衣服。我們希望您買童裝時，像把事情交給認識的人：看過、問過，合適了再決定。</p>
+          <p class="section-kicker">這次出清</p>
+          <h2 class="section-title">便宜好物，一起分享。</h2>
+          <p class="section-intro">好物不藏私，把用得上的東西以出清價放出來。生活用品、實用好物、各式商品，通通在這一檔。不用先花大錢比較，先問現在還有什麼。</p>
           <div class="story">
-            <p>孩子長得快，衣服卻要禁得起跑跳，也要常常洗。<span>好看只是開始。合身、舒服、耐洗，才穿得長久。</span></p>
+            <p>看到喜歡的別錯過。<span>商品賣完就沒有，數量有限，問到的當下就是還在的數量。</span></p>
           </div>
         </div>
         <div class="cards">
           <article class="card">
             <div class="num">01</div>
-            <h3>依孩子來挑</h3>
-            <p>告訴我們年紀、身高，以及要穿去哪裡。客服依現有款式對尺寸，把選擇收到真正適合的幾件。</p>
+            <h3>生活用品</h3>
+            <p>家裡會重複用到的東西，這次以出清價整理出來。告訴我們你在找哪一類，再回現有品項。</p>
           </article>
           <article class="card">
             <div class="num">02</div>
-            <h3>布料與洗滌先說</h3>
-            <p>貼不貼身、會不會起毛球、能不能常洗，下單前就說明。收到的衣服，和事先講好的一致。</p>
+            <h3>實用好物</h3>
+            <p>用得上、帶得走的小東西，銅板價一起分享。看到方向對了，就先鎖定數量。</p>
           </article>
           <article class="card">
             <div class="num">03</div>
-            <h3>同一個 LINE 找得到人</h3>
-            <p>從詢問、確認到出貨，貨到後若有問題，都回到原來的對話。不必把孩子的尺寸再說一遍。</p>
+            <h3>指定 10 元</h3>
+            <p>這一檔裡標成指定商品的，價格就是 10 元。想直接看十元區，洽詢時說一聲即可。</p>
           </article>
           <article class="card">
             <div class="num">04</div>
-            <h3>不適合就直說</h3>
-            <p>您講預算和用途，我們依需求建議。尺寸勉強或款式不合，會直接告訴您。</p>
+            <h3>一起分享</h3>
+            <p>便宜好物不藏私。問到適合的，也可以把賣場轉給需要的人，大家一起用出清價買。</p>
           </article>
         </div>
       </div>
@@ -576,41 +645,41 @@
 
     <section id="paths">
       <div class="wrap">
-        <p class="section-kicker">可以這樣準備</p>
-        <h2 class="section-title">常見的幾種穿著，我們都陪您看。</h2>
-        <p class="section-intro">您不用先想好款號。說出場合，客服就依手上的衣服協助搭配。爸爸媽媽最常問的，是這四個方向。</p>
+        <p class="section-kicker">可以這樣問</p>
+        <h2 class="section-title">各式商品，挑一個方向就好。</h2>
+        <p class="section-intro">不用先記品名。說出你想看的方向，我們依手上還有的出清品回你。大家最常問的是這四種。</p>
         <div class="paths">
           <article class="path">
             <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M16 14c2-4 14-4 16 0l6 8-6 3-2-4H18l-2 4-6-3 6-8z" stroke="#241c16" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M18 21v14h12V21" stroke="#b85c38" stroke-width="1.7"/>
+              <path d="M14 18h20l-2 16H16l-2-16z" stroke="#241c16" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M18 18v-2.5a6 6 0 0 1 12 0V18" stroke="#b85c38" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
-            <h3>日常居家</h3>
-            <p>在家爬、跑、午睡。要柔軟、好穿脫，洗過仍然舒服。</p>
+            <h3>生活用品</h3>
+            <p>清潔、收納、日常消耗。先說用途，再看這一檔還剩哪些。</p>
           </article>
           <article class="path">
             <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M14 18l10-6 10 6v16H14V18z" stroke="#241c16" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M20 34V24h8v10" stroke="#2f6b4c" stroke-width="1.7"/>
+              <rect x="13" y="16" width="22" height="18" rx="3" stroke="#241c16" stroke-width="1.7"/>
+              <path d="M19 16v-2h10v2" stroke="#2f6b4c" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
-            <h3>上學外出</h3>
-            <p>見老師、出遊、走親戚。希望整齊一點，也要方便活動。</p>
+            <h3>實用好物</h3>
+            <p>小工具、隨身用品、用了就順手的東西。銅板價，看到喜歡就問庫存。</p>
           </article>
           <article class="path">
             <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M18 16c0-4 12-4 12 0l5 6H13l5-6z" stroke="#241c16" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M16 22h16l-2 16H18l-2-16z" stroke="#b85c38" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M16 20h16v14H16V20z" stroke="#241c16" stroke-width="1.7"/>
+              <path d="M16 26h16M22 20v14" stroke="#b85c38" stroke-width="1.7"/>
             </svg>
-            <h3>節慶聚會</h3>
-            <p>拍照、慶生、特別的一天。先告訴我們場合，再一起看款式。</p>
+            <h3>各式出清</h3>
+            <p>沒有特定目標也沒關係。說「想看出清」，我們把目前還有的整理給你。</p>
           </article>
           <article class="path">
             <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M18 14h12l3 8v14H15V22l3-8z" stroke="#241c16" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M22 14v6M26 14v6" stroke="#2f6b4c" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="10" stroke="#241c16" stroke-width="1.7"/>
+              <path d="M24 19v6l4 2" stroke="#a86b12" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h3>新生與幼童</h3>
-            <p>月齡小的孩子更在意貼身和穿脫。把月齡告訴客服，我們一項一項說明。</p>
+            <h3>指定 10 元</h3>
+            <p>想先看十元商品，直接講「10 元」。有貨就留，賣完就換下一樣。</p>
           </article>
         </div>
       </div>
@@ -618,28 +687,34 @@
 
     <section class="band" id="how">
       <div class="wrap">
-        <p class="section-kicker">購衣方式</p>
-        <h2 class="section-title">三步就好，像傳訊息給熟人。</h2>
-        <p class="section-intro">不用註冊會員，也不用自己對著購物車結帳。打開 LINE，把孩子的狀況說出來。</p>
+        <p class="section-kicker">下單方式</p>
+        <h2 class="section-title">三步就好，問到再決定。</h2>
+        <p class="section-intro">不用註冊會員。打開 LINE，搜尋洽詢／下單 ID，或直接點頁面上的按鈕。</p>
         <div class="steps">
           <article class="step">
             <b>1</b>
-            <h3>加我們為好友</h3>
-            <p>點頁面上的按鈕，用 LINE 加入日常好物屋。電腦開啟時，掃描畫面上的 QR 碼即可。</p>
+            <h3>加入洽詢</h3>
+            <p>點「用 LINE 洽詢／下單」，或在 LINE 搜尋 ID：<span class="id-code">chch69511</span>。電腦用戶掃描 QR 碼即可。</p>
           </article>
           <article class="step">
             <b>2</b>
-            <h3>說孩子的狀況</h3>
-            <p>幾歲、身高體重、這次想準備什麼。兩位、三位孩子一起買，也可以一次告訴我們。</p>
+            <h3>說想看的方向</h3>
+            <p>生活用品、實用好物，或直接說要看 10 元商品。我們依目前庫存回你品項與數量。</p>
           </article>
           <article class="step">
             <b>3</b>
-            <h3>同意了才出貨</h3>
-            <p>款式、尺寸、金額和寄送方式都清楚了，您同意之後，客服才往下安排。</p>
+            <h3>確認了才下單</h3>
+            <p>品項、數量、金額和寄送方式都清楚了，你同意之後再安排。賣完的不會另外保留。</p>
           </article>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-line" href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">加 LINE，開始挑衣服</a>
+          <a class="btn btn-line" href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">用 LINE 洽詢／下單</a>
+        </div>
+        <div class="id-row">
+          <div class="id-chip">
+            <span>ID chch69511</span>
+            <button class="copy-btn" type="button" data-copy="chch69511">複製</button>
+          </div>
         </div>
       </div>
     </section>
@@ -647,31 +722,31 @@
     <section id="faq">
       <div class="wrap">
         <p class="section-kicker">常見問題</p>
-        <h2 class="section-title">先問清楚，再決定要不要買。</h2>
+        <h2 class="section-title">先問庫存，再決定要不要買。</h2>
         <div class="faq">
           <details>
-            <summary>還沒想好，可以只問不買嗎？</summary>
-            <p>可以。加入 LINE 聊聊需求即可。款式、尺寸和金額都清楚了，再由您決定下不下單。</p>
+            <summary>指定商品 10 元，是怎麼算的？</summary>
+            <p>標成指定商品的品項，價格是 10 元。其餘出清品是銅板價，實際品名、數量與金額，以洽詢當下的回覆為準。</p>
           </details>
           <details>
-            <summary>不知道尺寸怎麼辦？</summary>
-            <p>請提供孩子的身高、體重，以及現在穿得合身的尺寸。若方便，也可以說說袖長、褲長大概到哪裡。我們先幫您核對，再請您決定。</p>
+            <summary>現在有哪些商品？</summary>
+            <p>這一檔以生活用品、實用好物和各式出清為主。庫存變動快，請用 ID chch69511 詢問目前還有的品項。</p>
           </details>
           <details>
-            <summary>怎麼付款？運費怎麼算？</summary>
-            <p>依您選的衣服和寄送地址，由客服在對話裡說明金額。您確認之後才進行，不會在還沒說清楚時請您付款。</p>
+            <summary>怎麼下單？</summary>
+            <p>用 LINE 加入，或搜尋洽詢／下單 ID：chch69511。告訴我們想看的方向，確認品項、數量和金額之後再下單。</p>
           </details>
           <details>
-            <summary>可以一次幫幾個孩子準備嗎？</summary>
-            <p>可以。請把每位孩子的身高、體重和想穿的場合分開告訴我們，我們會分別對尺寸。</p>
+            <summary>可以只問、先不買嗎？</summary>
+            <p>可以。先看有哪些、各是多少，都合適了再決定。數量有限，問的當下若還有，就可以先留。</p>
           </details>
           <details>
-            <summary>收到不合身怎麼辦？</summary>
-            <p>請回到原來的 LINE 對話告訴我們。換貨或後續處理，由客服依實際情況跟您說明。</p>
+            <summary>賣完了還能補嗎？</summary>
+            <p>這一檔賣完就沒有。若你問的品項已經出清，我們會告訴你，並依當時還有的商品另給選擇。</p>
           </details>
           <details>
-            <summary>現在傳訊，什麼時候會回？</summary>
-            <p>訊息會留在對話裡，客服於服務時間回覆。您可以先把年紀、身高和場合傳好，我們看到就接著協助。</p>
+            <summary>怎麼付款、怎麼寄送？</summary>
+            <p>依你選定的商品和寄送地址，在對話裡說明金額與方式。你確認之後才進行。</p>
           </details>
         </div>
       </div>
@@ -679,13 +754,19 @@
 
     <section class="close">
       <div class="wrap">
-        <p class="section-kicker">寫給客服的第一句</p>
-        <h2 class="section-title">把這三樣傳過來就好。</h2>
-        <p class="section-intro">孩子的年紀、身高體重，以及這次想準備的衣服。尺寸、布料和出貨的細節，由客服接下去。</p>
+        <p class="section-kicker">現在就可以問</p>
+        <h2 class="section-title">看到喜歡的，別等賣完。</h2>
+        <p class="section-intro">好物不藏私，便宜好物一起分享。第一句告訴我們你想看生活用品、實用好物，還是指定 10 元商品。</p>
         <div class="hero-actions">
-          <a class="btn btn-line" href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">加 LINE，開始挑衣服</a>
+          <a class="btn btn-line" href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">用 LINE 洽詢／下單</a>
         </div>
-        <p class="fine">第一則訊息可以這樣寫：年紀、身高體重、想穿的場合。我們會從這三項開始幫您看。</p>
+        <div class="id-row">
+          <div class="id-chip">
+            <span>ID chch69511</span>
+            <button class="copy-btn" type="button" data-copy="chch69511">複製</button>
+          </div>
+        </div>
+        <p class="fine">賣場：sinjinwyn.vercel.app　·　洽詢／下單 ID：<span class="id-code">chch69511</span></p>
       </div>
     </section>
   </main>
@@ -693,18 +774,42 @@
   <footer>
     <div class="wrap footer-inner">
       <div>
-        <strong style="color:var(--ink)">日常好物屋</strong>
-        <div>專業童裝，由專人陪您網購</div>
+        <strong style="color:var(--ink)">好物不藏私</strong>
+        <div>商品大出清，銅板價分享實用好物</div>
       </div>
       <div>
-        實際款式、庫存、金額與售後，以 LINE 客服說明為準。<br>
-        <a href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">聯絡客服</a>
+        實際品項、庫存、金額與寄送，以洽詢回覆為準。數量有限，賣完就沒有。<br>
+        <a href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">洽詢／下單 ID：chch69511</a>
       </div>
     </div>
   </footer>
 
   <div class="dock">
-    <a class="btn btn-line" href="https://line.me/ti/p/VSSuhBSRMg" target="_blank" rel="noopener noreferrer">加 LINE，請客服陪我挑</a>
+    <a class="btn btn-line" href="https://line.me/ti/p/~chch69511" target="_blank" rel="noopener noreferrer">用 LINE 洽詢／下單</a>
   </div>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var value = button.getAttribute("data-copy");
+        var done = function () {
+          var original = button.textContent;
+          button.dataset.done = "true";
+          button.textContent = "已複製";
+          window.setTimeout(function () {
+            button.dataset.done = "false";
+            button.textContent = original;
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(done).catch(function () {
+            window.prompt("複製洽詢／下單 ID", value);
+          });
+        } else {
+          window.prompt("複製洽詢／下單 ID", value);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
